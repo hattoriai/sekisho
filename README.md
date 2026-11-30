@@ -27,6 +27,42 @@ Sekisho (関所) were the checkpoints on the roads of Edo Japan, where guards
 checked each traveller's pass. Sekisho keeps its grants in your own
 database, next to your data, and needs no other service.
 
+It runs in production in a couple of apps. Before 1.0, a minor version
+may still change the API.
+
+## Why Sekisho
+
+Role-based access, sharing and rules on attributes, in one library, on
+plain Ecto:
+
+* **Checks and lists from one rule.** The condition that answers
+  `allowed?/3` filters `where_allowed/3` in your database, so a list never
+  shows what a check refuses.
+* **Sharing like Google Docs.** A role on one record, given to a person, a
+  team or anyone with the link, for good or until a date, and never above
+  the giver's own. Kept in your database, not in another service.
+* **Roles each customer makes.** An org defines its own roles from your
+  permissions, next to the fixed ones.
+* **Access down relations.** A role on a folder reaches everything inside
+  it, to any depth, and lists stay one query.
+* **Your tables as they are.** Memberships, teams and joins you already
+  have are roles, groups and relations, with nothing copied.
+* **Why, in words.** `explain/3` gives the path that allows a permission.
+* **LiveView that keeps up.** Events are checked before
+  `handle_event/3`, and a page that loses its access while open is sent
+  away.
+
+## When something smaller fits
+
+If a few checks like "admins and the author" are all you need,
+[Bodyguard](https://hex.pm/packages/bodyguard) or
+[LetMe](https://hex.pm/packages/let_me) are lighter.
+[Permit](https://hex.pm/packages/permit) with permit_ecto also builds
+lists from its conditions, without grants or roles per record. If your
+app is built on [Ash](https://hex.pm/packages/ash), its policies are the
+natural fit. And if several apps in different languages share their
+permissions, a service like SpiceDB keeps them in one place.
+
 ## Install
 
 You need Elixir 1.18+, Ecto 3.13 on a SQL database (PostgreSQL, MySQL
